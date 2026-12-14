@@ -31,4 +31,4 @@ jobs:
 
       - name: Executar testes de API
         working-directory: Api_testing_playwright
-        run: npx playwright test
+        run: exit 1
