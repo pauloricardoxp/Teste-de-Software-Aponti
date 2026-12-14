@@ -1,0 +1,30 @@
+name: Pipeline de Testes - Biblioteca API
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  testes-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependências
+        working-directory: Api_testing_playwright
+        run: npm install
+
+      - name: Instalar navegadores do Playwright
+        working-directory: Api_testing_playwright
+        run: npx playwright install --with-deps
+
+      - name: Executar testes de API
+        working-directory: Api_testing_playwright
+        run: npx playwright test
