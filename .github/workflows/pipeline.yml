@@ -21,6 +21,10 @@ jobs:
         working-directory: Api_testing_playwright
         run: npm install
 
+      - name: Compilar projeto TypeScript
+        working-directory: Api_testing_playwright
+        run: npm run build
+
       - name: Instalar navegadores do Playwright
         working-directory: Api_testing_playwright
         run: npx playwright install --with-deps
